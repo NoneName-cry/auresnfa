@@ -1,0 +1,34 @@
+{
+  "description": {
+    "translate": "enchantment.superenchants.deep_miner"
+  },
+  "supported_items": "#minecraft:head_armor",
+  "weight": 5,
+  "max_level": 3,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 7
+  },
+  "max_cost": {
+    "base": 65,
+    "per_level_above_first": 8
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "head"
+  ],
+  "effects": {
+    "minecraft:attributes": [
+      {
+        "attribute": "minecraft:submerged_mining_speed",
+        "amount": {
+          "type": "minecraft:linear",
+          "base": 0.3,
+          "per_level_above_first": 0.3
+        },
+        "operation": "add_value",
+        "id": "superenchants:deep_miner_submerged_mining_speed"
+      }
+    ]
+  }
+}

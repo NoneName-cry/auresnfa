@@ -1,0 +1,34 @@
+{
+  "description": {
+    "translate": "enchantment.superenchants.lucky"
+  },
+  "supported_items": "#minecraft:leg_armor",
+  "weight": 5,
+  "max_level": 3,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 7
+  },
+  "max_cost": {
+    "base": 65,
+    "per_level_above_first": 8
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "legs"
+  ],
+  "effects": {
+    "minecraft:attributes": [
+      {
+        "attribute": "minecraft:luck",
+        "amount": {
+          "type": "minecraft:linear",
+          "base": 1,
+          "per_level_above_first": 1
+        },
+        "operation": "add_value",
+        "id": "superenchants:lucky_luck"
+      }
+    ]
+  }
+}

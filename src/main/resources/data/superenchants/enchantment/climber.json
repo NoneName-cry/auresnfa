@@ -1,0 +1,34 @@
+{
+  "description": {
+    "translate": "enchantment.superenchants.climber"
+  },
+  "supported_items": "#minecraft:foot_armor",
+  "weight": 5,
+  "max_level": 1,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 7
+  },
+  "max_cost": {
+    "base": 65,
+    "per_level_above_first": 8
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "feet"
+  ],
+  "effects": {
+    "minecraft:attributes": [
+      {
+        "attribute": "minecraft:step_height",
+        "amount": {
+          "type": "minecraft:linear",
+          "base": 0.5,
+          "per_level_above_first": 0.5
+        },
+        "operation": "add_value",
+        "id": "superenchants:climber_step_height"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "description": {
+    "translate": "enchantment.superenchants.leaper"
+  },
+  "supported_items": "#minecraft:foot_armor",
+  "weight": 5,
+  "max_level": 3,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 7
+  },
+  "max_cost": {
+    "base": 65,
+    "per_level_above_first": 8
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "feet"
+  ],
+  "effects": {
+    "minecraft:attributes": [
+      {
+        "attribute": "minecraft:jump_strength",
+        "amount": {
+          "type": "minecraft:linear",
+          "base": 0.15,
+          "per_level_above_first": 0.15
+        },
+        "operation": "add_value",
+        "id": "superenchants:leaper_jump_strength"
+      },
+      {
+        "attribute": "minecraft:safe_fall_distance",
+        "amount": {
+          "type": "minecraft:linear",
+          "base": 1.5,
+          "per_level_above_first": 1.5
+        },
+        "operation": "add_value",
+        "id": "superenchants:leaper_safe_fall_distance"
+      }
+    ]
+  }
+}
