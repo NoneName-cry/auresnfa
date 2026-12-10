@@ -10,7 +10,7 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -46,7 +46,8 @@ public final class ExpertCommand {
     private static void open(ServerPlayer player) {
         SimpleContainer container = new SimpleContainer(27);
         for (int i = 0; i < 27; i++) {
-            container.setItem(i, named(Items.GRAY_STAINED_GLASS_PANE, " "));
+            // Фон меню (в 26.x стеклянных панелей в Items нет под старым именем)
+            container.setItem(i, named(Items.PAPER, " "));
         }
         container.setItem(11, named(Items.GLASS_BOTTLE, "Нужна: 1 пустая стеклянная бутылка"));
         container.setItem(15, named(Items.EXPERIENCE_BOTTLE, "Нужно: " + LEVELS + " уровней опыта"));
@@ -87,9 +88,8 @@ public final class ExpertCommand {
         ItemStack bottle = new ItemStack(Items.EXPERIENCE_BOTTLE);
         bottle.set(DataComponents.CUSTOM_NAME, Component.literal("Бутылочка опыта (" + LEVELS + " ур.)"));
         bottle.set(DataComponents.CUSTOM_DATA, CustomData.EMPTY.update(tag -> tag.putInt(TAG, LEVELS)));
-        if (!inventory.add(bottle)) {
-            player.drop(bottle, false);
-        }
+        // Кладёт в инвентарь, а если места нет, выбрасывает на землю
+        inventory.placeItemBackInInventory(bottle);
         player.sendSystemMessage(Component.literal("Готово: бутылочка с " + LEVELS + " уровнями получена."));
     }
 
@@ -118,7 +118,7 @@ public final class ExpertCommand {
         }
 
         @Override
-        public void clicked(int slotId, int button, ClickType clickType, Player player) {
+        public void clicked(int slotId, int button, ContainerInput input, Player player) {
             if (slotId == BUTTON_SLOT && player instanceof ServerPlayer serverPlayer) {
                 craft(serverPlayer);
             }
