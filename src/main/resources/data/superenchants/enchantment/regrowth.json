@@ -36,10 +36,10 @@
             "per_level_above_first": 1
           }
         },
-        "requirements": {
-          "condition": "minecraft:random_chance",
-          "chance": 0.02
-        }
+"requirements": {
+  "type": "minecraft:random_chance",
+  "chance": 0.02
+}
       }
     ]
   }
