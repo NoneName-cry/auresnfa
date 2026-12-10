@@ -4,9 +4,9 @@ license="MIT"
 
 [[mods]]
 modId="superenchants"
-version="1.0.0"
+version="1.0.4"
 displayName="Super Enchants"
-description="30 new enchantments"
+description="35 new enchantments"
 
 [[dependencies.superenchants]]
 modId="neoforge"

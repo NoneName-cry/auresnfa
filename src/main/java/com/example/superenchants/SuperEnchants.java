@@ -34,6 +34,8 @@ public class SuperEnchants {
 
     public SuperEnchants() {
         NeoForge.EVENT_BUS.addListener(SuperEnchants::onBreak);
+        ExpertCommand.register();
+        MagnetEnchant.register();
     }
 
     private static void onBreak(BreakBlockEvent event) {
@@ -75,7 +77,7 @@ public class SuperEnchants {
         }
     }
 
-    private static boolean has(ServerLevel level, ItemStack tool, String name) {
+    static boolean has(ServerLevel level, ItemStack tool, String name) {
         ResourceKey<Enchantment> key = ResourceKey.create(Registries.ENCHANTMENT,
                 Identifier.fromNamespaceAndPath(ID, name));
         return level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(key)
