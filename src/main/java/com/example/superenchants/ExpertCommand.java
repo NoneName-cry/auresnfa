@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
@@ -89,7 +90,10 @@ public final class ExpertCommand {
         bottle.set(DataComponents.CUSTOM_NAME, Component.literal("Бутылочка опыта (" + LEVELS + " ур.)"));
         bottle.set(DataComponents.CUSTOM_DATA, CustomData.EMPTY.update(tag -> tag.putInt(TAG, LEVELS)));
         // Кладёт в инвентарь, а если места нет, выбрасывает на землю
-        inventory.placeItemBackInInventory(bottle);
+        if (!inventory.add(bottle)) {
+            player.level().addFreshEntity(
+                    new ItemEntity(player.level(), player.getX(), player.getY(), player.getZ(), bottle));
+        }
         player.sendSystemMessage(Component.literal("Готово: бутылочка с " + LEVELS + " уровнями получена."));
     }
 
