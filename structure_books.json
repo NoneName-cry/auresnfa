@@ -1,0 +1,63 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "type": "minecraft:random_chance",
+          "chance": 0.35
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly",
+              "options": [
+                "superenchants:excavator_3x3",
+                "superenchants:excavator_6x6",
+                "superenchants:vein_miner",
+                "superenchants:shovel_3x3",
+                "superenchants:lumberjack",
+                "superenchants:haste",
+                "superenchants:long_arm",
+                "superenchants:scholar",
+                "superenchants:night_eye",
+                "superenchants:deep_miner",
+                "superenchants:gills",
+                "superenchants:vitality",
+                "superenchants:bulwark",
+                "superenchants:hardened",
+                "superenchants:fire_ward",
+                "superenchants:regrowth",
+                "superenchants:anchor",
+                "superenchants:giant",
+                "superenchants:dwarf",
+                "superenchants:swiftness",
+                "superenchants:shadow_step",
+                "superenchants:titan",
+                "superenchants:lucky",
+                "superenchants:leaper",
+                "superenchants:soft_landing",
+                "superenchants:climber",
+                "superenchants:frost",
+                "superenchants:venom",
+                "superenchants:thunder",
+                "superenchants:frenzy",
+                "superenchants:vampirism",
+                "superenchants:stupor",
+                "superenchants:mace_power",
+                "superenchants:corkscrew",
+                "superenchants:magnet"
+              ],
+              "only_compatible": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
