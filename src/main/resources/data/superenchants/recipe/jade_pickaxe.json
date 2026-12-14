@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "JJJ",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "J": "superenchants:jade_ingot",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "superenchants:jade_pickaxe",
+    "count": 1
+  }
+}

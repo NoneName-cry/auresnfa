@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "JJJ",
+    "JJJ",
+    "JJJ"
+  ],
+  "key": {
+    "J": "superenchants:jade_ingot"
+  },
+  "result": {
+    "id": "superenchants:jade_block",
+    "count": 1
+  }
+}

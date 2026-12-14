@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
+import com.jaderpg.JadeContent;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -20,6 +22,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
@@ -32,10 +35,11 @@ public class SuperEnchants {
     // Игроки, для которых сейчас идёт массовая добыча (защита от рекурсии)
     private static final Set<UUID> BUSY = new HashSet<>();
 
-    public SuperEnchants() {
+    public SuperEnchants(IEventBus modBus) {
         NeoForge.EVENT_BUS.addListener(SuperEnchants::onBreak);
         ExpertCommand.register();
         MagnetEnchant.register();
+        JadeContent.init(modBus); // нефритовый контент
     }
 
     private static void onBreak(BreakBlockEvent event) {
