@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "superenchants:jade_block"
+  ],
+  "result": {
+    "id": "superenchants:jade_ingot",
+    "count": 9
+  }
+}

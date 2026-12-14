@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " J ",
+    "NJN",
+    " J "
+  ],
+  "key": {
+    "J": "superenchants:jade_ingot",
+    "N": "minecraft:netherite_ingot"
+  },
+  "result": {
+    "id": "superenchants:destruction_sword",
+    "count": 1
+  }
+}
