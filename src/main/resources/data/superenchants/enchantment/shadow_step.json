@@ -2,7 +2,7 @@
   "description": {
     "translate": "enchantment.superenchants.shadow_step"
   },
-  "supported_items": "#minecraft:leg_armor",
+  "supported_items": "#minecraft:enchantable/leg_armor",
   "weight": 5,
   "max_level": 3,
   "min_cost": {
@@ -20,7 +20,7 @@
   "effects": {
     "minecraft:attributes": [
       {
-        "attribute": "minecraft:sneaking_speed",
+        "attribute": "minecraft:player.sneaking_speed",
         "amount": {
           "type": "minecraft:linear",
           "base": 0.2,

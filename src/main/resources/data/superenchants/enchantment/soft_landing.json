@@ -2,7 +2,7 @@
   "description": {
     "translate": "enchantment.superenchants.soft_landing"
   },
-  "supported_items": "#minecraft:foot_armor",
+  "supported_items": "#minecraft:enchantable/foot_armor",
   "weight": 5,
   "max_level": 4,
   "min_cost": {
@@ -20,7 +20,7 @@
   "effects": {
     "minecraft:attributes": [
       {
-        "attribute": "minecraft:fall_damage_multiplier",
+        "attribute": "minecraft:generic.fall_damage_multiplier",
         "amount": {
           "type": "minecraft:linear",
           "base": -0.25,

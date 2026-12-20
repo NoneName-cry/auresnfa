@@ -20,7 +20,7 @@
   "effects": {
     "minecraft:attributes": [
       {
-        "attribute": "minecraft:mining_efficiency",
+        "attribute": "minecraft:player.mining_efficiency",
         "amount": {
           "type": "minecraft:linear",
           "base": 6,

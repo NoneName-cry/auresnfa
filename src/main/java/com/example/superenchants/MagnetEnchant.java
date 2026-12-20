@@ -1,44 +1,74 @@
 package com.example.superenchants;
 
+import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.level.BlockDropsEvent;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 
 /**
- * Магнит: добытые блоки (и опыт) сразу попадают в инвентарь игрока.
- * Если инвентарь полон, остаток выпадает на землю как обычно.
+ * Forge 1.21.1 has no "block drops" event, so a block break with a Magnet tool is remembered for the
+ * current tick, and items / XP orbs that spawn next to that block go straight to the player.
  */
 public final class MagnetEnchant {
+    private record Mark(ServerPlayer player, ServerLevel level, BlockPos pos, long tick) {}
+
+    private static final List<Mark> MARKS = new ArrayList<>();
+
     private MagnetEnchant() {}
 
     public static void register() {
-        NeoForge.EVENT_BUS.addListener(MagnetEnchant::onDrops);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, BlockEvent.BreakEvent.class, MagnetEnchant::onBreak);
+        MinecraftForge.EVENT_BUS.addListener(MagnetEnchant::onSpawn);
     }
 
-    private static void onDrops(BlockDropsEvent event) {
-        if (!(event.getBreaker() instanceof ServerPlayer player)) return;
-        if (!SuperEnchants.has(event.getLevel(), event.getTool(), "magnet")) return;
+    private static void onBreak(BlockEvent.BreakEvent event) {
+        if (!(event.getPlayer() instanceof ServerPlayer player)) return;
+        if (!(event.getLevel() instanceof ServerLevel level)) return;
+        if (!SuperEnchants.has(level, player.getMainHandItem(), "magnet")) return;
+        long now = level.getGameTime();
+        MARKS.removeIf(m -> m.tick() < now - 1);
+        MARKS.add(new Mark(player, level, event.getPos().immutable(), now));
+    }
 
-        Iterator<ItemEntity> it = event.getDrops().iterator();
+    private static void onSpawn(EntityJoinLevelEvent event) {
+        if (MARKS.isEmpty() || event.getLevel().isClientSide()) return;
+        if (!(event.getLevel() instanceof ServerLevel level)) return;
+        boolean item = event.getEntity() instanceof ItemEntity;
+        boolean orb = event.getEntity() instanceof ExperienceOrb;
+        if (!item && !orb) return;
+
+        long now = level.getGameTime();
+        Iterator<Mark> it = MARKS.iterator();
         while (it.hasNext()) {
-            ItemEntity drop = it.next();
-            ItemStack stack = drop.getItem();
-            player.getInventory().add(stack); // уменьшает stack на то, что поместилось
-            if (stack.isEmpty()) {
-                it.remove();
-            } else {
-                drop.setItem(stack);
-            }
-        }
+            Mark mark = it.next();
+            if (mark.tick() < now - 1) { it.remove(); continue; }
+            if (mark.level() != level || !mark.player().isAlive()) continue;
+            if (event.getEntity().position().distanceToSqr(Vec3.atCenterOf(mark.pos())) > 2.25) continue;
 
-        int xp = event.getDroppedExperience();
-        if (xp > 0) {
-            player.giveExperiencePoints(xp);
-            event.setDroppedExperience(0);
+            if (event.getEntity() instanceof ItemEntity drop) {
+                ItemStack stack = drop.getItem();
+                mark.player().getInventory().add(stack);
+                if (stack.isEmpty()) {
+                    event.setCanceled(true);
+                } else {
+                    drop.setItem(stack);
+                }
+            } else if (event.getEntity() instanceof ExperienceOrb xp) {
+                mark.player().giveExperiencePoints(xp.getValue());
+                event.setCanceled(true);
+            }
+            return;
         }
     }
 }

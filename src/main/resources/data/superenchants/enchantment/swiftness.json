@@ -2,7 +2,7 @@
   "description": {
     "translate": "enchantment.superenchants.swiftness"
   },
-  "supported_items": "#minecraft:leg_armor",
+  "supported_items": "#minecraft:enchantable/leg_armor",
   "weight": 5,
   "max_level": 3,
   "min_cost": {
@@ -20,7 +20,7 @@
   "effects": {
     "minecraft:attributes": [
       {
-        "attribute": "minecraft:movement_speed",
+        "attribute": "minecraft:generic.movement_speed",
         "amount": {
           "type": "minecraft:linear",
           "base": 0.15,

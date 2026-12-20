@@ -2,7 +2,7 @@
   "description": {
     "translate": "enchantment.superenchants.climber"
   },
-  "supported_items": "#minecraft:foot_armor",
+  "supported_items": "#minecraft:enchantable/foot_armor",
   "weight": 5,
   "max_level": 1,
   "min_cost": {
@@ -20,7 +20,7 @@
   "effects": {
     "minecraft:attributes": [
       {
-        "attribute": "minecraft:step_height",
+        "attribute": "minecraft:generic.step_height",
         "amount": {
           "type": "minecraft:linear",
           "base": 0.5,

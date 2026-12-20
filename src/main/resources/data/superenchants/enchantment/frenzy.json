@@ -20,7 +20,7 @@
   "effects": {
     "minecraft:attributes": [
       {
-        "attribute": "minecraft:attack_speed",
+        "attribute": "minecraft:generic.attack_speed",
         "amount": {
           "type": "minecraft:linear",
           "base": 0.2,

@@ -7,45 +7,40 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-import com.jaderpg.JadeContent;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
+import net.minecraft.world.phys.HitResult;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.Tags;
+import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.fml.common.Mod;
 
 @Mod(SuperEnchants.ID)
 public class SuperEnchants {
     public static final String ID = "superenchants";
-
-    // Игроки, для которых сейчас идёт массовая добыча (защита от рекурсии)
     private static final Set<UUID> BUSY = new HashSet<>();
 
-    public SuperEnchants(IEventBus modBus) {
-        NeoForge.EVENT_BUS.addListener(SuperEnchants::onBreak);
+    public SuperEnchants() {
+        MinecraftForge.EVENT_BUS.addListener(SuperEnchants::onBreak);
         ExpertCommand.register();
         MagnetEnchant.register();
-        JadeContent.init(modBus); // нефритовый контент
     }
 
-    private static void onBreak(BreakBlockEvent event) {
+    private static void onBreak(BlockEvent.BreakEvent event) {
         if (!(event.getPlayer() instanceof ServerPlayer player)) return;
         if (!(event.getLevel() instanceof ServerLevel level)) return;
-        // Присядь (Shift), чтобы копать по одному блоку
         if (player.isShiftKeyDown() || BUSY.contains(player.getUUID())) return;
 
         ItemStack tool = player.getMainHandItem();
@@ -69,11 +64,9 @@ public class SuperEnchants {
         BUSY.add(player.getUUID());
         try {
             for (BlockPos pos : targets) {
-                // Инструмент мог сломаться
                 if (player.getMainHandItem() != tool || tool.isEmpty()) break;
                 BlockState target = level.getBlockState(pos);
-                if (target.isAir() || target.getDestroySpeed(level, pos) < 0) continue; // бедрок и т.п.
-                if (!tool.isCorrectToolForDrops(target)) continue;
+                if (target.isAir() || target.getDestroySpeed(level, pos) < 0.0F || !tool.isCorrectToolForDrops(target)) continue;
                 player.gameMode.destroyBlock(pos);
             }
         } finally {
@@ -81,18 +74,16 @@ public class SuperEnchants {
         }
     }
 
-    static boolean has(ServerLevel level, ItemStack tool, String name) {
-        ResourceKey<Enchantment> key = ResourceKey.create(Registries.ENCHANTMENT,
-                Identifier.fromNamespaceAndPath(ID, name));
-        return level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(key)
+    static boolean has(Level level, ItemStack tool, String name) {
+        ResourceKey<Enchantment> key = ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.fromNamespaceAndPath(ID, name));
+        return level.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolder(key)
                 .map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, tool) > 0)
                 .orElse(false);
     }
 
-    /** Квадрат в плоскости той грани, на которую смотрит игрок. */
     private static List<BlockPos> square(ServerPlayer player, BlockPos origin, int from, int to) {
-        Direction face = player.pick(player.blockInteractionRange() + 1, 1.0F, false) instanceof BlockHitResult hit
-                ? hit.getDirection() : Direction.UP;
+        HitResult hit = player.pick(player.blockInteractionRange() + 1.0, 1.0F, false);
+        Direction face = hit instanceof BlockHitResult bhr ? bhr.getDirection() : Direction.UP;
         List<BlockPos> result = new ArrayList<>();
         for (int a = from; a <= to; a++) {
             for (int b = from; b <= to; b++) {
@@ -107,7 +98,6 @@ public class SuperEnchants {
         return result;
     }
 
-    /** Соединённые одинаковые блоки, включая диагонали. */
     private static List<BlockPos> connected(ServerLevel level, BlockPos origin, BlockState state, int limit) {
         List<BlockPos> result = new ArrayList<>();
         Set<BlockPos> seen = new HashSet<>();
@@ -120,10 +110,10 @@ public class SuperEnchants {
                 for (int y = -1; y <= 1; y++) {
                     for (int z = -1; z <= 1; z++) {
                         BlockPos next = current.offset(x, y, z);
-                        if (result.size() < limit && seen.add(next) && level.getBlockState(next).is(state.getBlock())) {
-                            result.add(next);
-                            queue.add(next);
-                        }
+                        if (result.size() >= limit || !seen.add(next)) continue;
+                        if (!level.getBlockState(next).is(state.getBlock())) continue;
+                        result.add(next);
+                        queue.add(next);
                     }
                 }
             }

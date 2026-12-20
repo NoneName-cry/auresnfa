@@ -2,7 +2,7 @@
   "description": {
     "translate": "enchantment.superenchants.leaper"
   },
-  "supported_items": "#minecraft:foot_armor",
+  "supported_items": "#minecraft:enchantable/foot_armor",
   "weight": 5,
   "max_level": 3,
   "min_cost": {
@@ -20,7 +20,7 @@
   "effects": {
     "minecraft:attributes": [
       {
-        "attribute": "minecraft:jump_strength",
+        "attribute": "minecraft:generic.jump_strength",
         "amount": {
           "type": "minecraft:linear",
           "base": 0.15,
@@ -30,7 +30,7 @@
         "id": "superenchants:leaper_jump_strength"
       },
       {
-        "attribute": "minecraft:safe_fall_distance",
+        "attribute": "minecraft:generic.safe_fall_distance",
         "amount": {
           "type": "minecraft:linear",
           "base": 1.5,

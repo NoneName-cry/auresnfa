@@ -2,7 +2,7 @@
   "description": {
     "translate": "enchantment.superenchants.deep_miner"
   },
-  "supported_items": "#minecraft:head_armor",
+  "supported_items": "#minecraft:enchantable/head_armor",
   "weight": 5,
   "max_level": 3,
   "min_cost": {
@@ -20,7 +20,7 @@
   "effects": {
     "minecraft:attributes": [
       {
-        "attribute": "minecraft:submerged_mining_speed",
+        "attribute": "minecraft:player.submerged_mining_speed",
         "amount": {
           "type": "minecraft:linear",
           "base": 0.3,
